@@ -1,0 +1,12 @@
+package com.billing.controller;
+
+import com.billing.app.AppNavigator;
+import javafx.fxml.FXML;
+
+public class MainController {
+
+    @FXML
+    private void showHome() {
+        AppNavigator.showScreen("home.fxml");
+    }
+}

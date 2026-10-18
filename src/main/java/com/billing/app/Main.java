@@ -4,16 +4,18 @@ import com.billing.database.DatabaseInitializer;
 import com.billing.util.Alerts;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.SQLException;
 
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws IOException {
         try {
             DatabaseInitializer.initialize();
         } catch (SQLException e) {
@@ -22,8 +24,12 @@ public class Main extends Application {
             return;
         }
 
-        Label label = new Label("Billing & Inventory Management");
-        Scene scene = new Scene(label, 1100, 700);
+        BorderPane root = FXMLLoader.load(getClass().getResource("/fxml/main.fxml"));
+        AppNavigator.setMainLayout(root);
+        AppNavigator.showScreen("home.fxml");
+
+        Scene scene = new Scene(root, 1100, 700);
+        scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
 
         stage.setTitle("Billing & Inventory Management");
         stage.setScene(scene);
