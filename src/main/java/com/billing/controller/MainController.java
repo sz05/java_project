@@ -9,4 +9,9 @@ public class MainController {
     private void showHome() {
         AppNavigator.showScreen("home.fxml");
     }
+
+    @FXML
+    private void showProducts() {
+        AppNavigator.showScreen("products.fxml");
+    }
 }
