@@ -20,6 +20,7 @@
         <Region HBox.hgrow="ALWAYS"/>
         <Button text="Add" onAction="#onAdd"/>
         <Button text="Edit" onAction="#onEdit"/>
+        <Button text="Delete" onAction="#onDelete"/>
     </HBox>
     <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
         <columnResizePolicy>

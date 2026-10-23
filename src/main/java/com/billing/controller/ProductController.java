@@ -5,6 +5,7 @@ import com.billing.model.Category;
 import com.billing.model.Product;
 import com.billing.service.ProductService;
 import com.billing.util.Alerts;
+import com.billing.util.ValidationException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -49,6 +50,32 @@ public class ProductController {
             return;
         }
         openForm(selected);
+    }
+
+    @FXML
+    private void onDelete() {
+        Product selected = productTable.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            Alerts.info("Please select a product to delete.");
+            return;
+        }
+
+        try {
+            if (productService.hasStockHistory(selected.getId())) {
+                boolean deactivate = Alerts.confirm(selected.getName() + " has stock history, so it cannot be deleted.\n"
+                        + "Do you want to mark it as inactive instead?");
+                if (deactivate) {
+                    productService.deactivateProduct(selected.getId());
+                }
+            } else if (Alerts.confirm("Delete " + selected.getName() + "?")) {
+                productService.deleteProduct(selected.getId());
+            }
+            loadProducts();
+        } catch (ValidationException e) {
+            Alerts.error(e.getMessage());
+        } catch (SQLException e) {
+            Alerts.error("Database error: " + e.getMessage());
+        }
     }
 
     private void openForm(Product product) {
