@@ -1,6 +1,7 @@
 package com.billing.controller;
 
 import com.billing.model.Product;
+import com.billing.model.StockTransaction;
 import com.billing.service.InventoryService;
 import com.billing.util.Alerts;
 import com.billing.util.ValidationException;
@@ -25,6 +26,8 @@ public class InventoryController {
     private TextField quantityField;
     @FXML
     private TextField noteField;
+    @FXML
+    private TableView<StockTransaction> historyTable;
 
     private final InventoryService inventoryService = new InventoryService();
 
@@ -64,6 +67,7 @@ public class InventoryController {
         try {
             stockTable.getItems().setAll(inventoryService.getActiveProducts());
             productBox.getItems().setAll(stockTable.getItems());
+            historyTable.getItems().setAll(inventoryService.getHistory());
         } catch (SQLException e) {
             Alerts.error("Could not load inventory: " + e.getMessage());
         }

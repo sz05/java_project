@@ -54,4 +54,33 @@
             <Button text="Submit" onAction="#onSubmit" maxWidth="Infinity" defaultButton="true"/>
         </VBox>
     </HBox>
+    <Label text="Stock History" styleClass="section-title"/>
+    <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn text="Date" prefWidth="150">
+                <cellValueFactory><PropertyValueFactory property="createdAt"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Product" prefWidth="180">
+                <cellValueFactory><PropertyValueFactory property="productName"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Type" prefWidth="90">
+                <cellValueFactory><PropertyValueFactory property="type"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Change" prefWidth="70">
+                <cellValueFactory><PropertyValueFactory property="quantityChange"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Before" prefWidth="70">
+                <cellValueFactory><PropertyValueFactory property="stockBefore"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="After" prefWidth="70">
+                <cellValueFactory><PropertyValueFactory property="stockAfter"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Note" prefWidth="200">
+                <cellValueFactory><PropertyValueFactory property="note"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
 </VBox>
