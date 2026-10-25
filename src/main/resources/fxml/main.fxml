@@ -12,6 +12,7 @@
             <Label text="Billing &amp; Inventory" styleClass="app-title" wrapText="true"/>
             <Button text="Home" onAction="#showHome" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Products" onAction="#showProducts" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Inventory" onAction="#showInventory" styleClass="nav-button" maxWidth="Infinity"/>
         </VBox>
     </left>
 </BorderPane>
