@@ -19,4 +19,9 @@ public class MainController {
     private void showInventory() {
         AppNavigator.showScreen("inventory.fxml");
     }
+
+    @FXML
+    private void showCustomers() {
+        AppNavigator.showScreen("customers.fxml");
+    }
 }
