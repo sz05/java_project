@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      styleClass="screen" spacing="16">
+      fx:controller="com.billing.controller.HomeController" styleClass="screen" spacing="16">
     <Label text="Welcome" styleClass="screen-title"/>
     <Label text="Use the menu on the left to manage products, stock and customers."/>
+    <HBox spacing="16">
+        <VBox styleClass="card" spacing="4">
+            <Label text="Active Products" styleClass="card-label"/>
+            <Label fx:id="productCountLabel" text="0" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="card" spacing="4">
+            <Label text="Customers" styleClass="card-label"/>
+            <Label fx:id="customerCountLabel" text="0" styleClass="card-value"/>
+        </VBox>
+    </HBox>
 </VBox>
