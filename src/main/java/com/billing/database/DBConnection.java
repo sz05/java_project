@@ -9,6 +9,10 @@ public class DBConnection {
 
     private static String databaseUrl = "jdbc:sqlite:data/billing.db";
 
+    public static void setDatabaseUrl(String url) {
+        databaseUrl = url;
+    }
+
     public static Connection getConnection() throws SQLException {
         Connection connection = DriverManager.getConnection(databaseUrl);
         try (Statement statement = connection.createStatement()) {
