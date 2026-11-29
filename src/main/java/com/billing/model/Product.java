@@ -12,6 +12,7 @@ public class Product {
     private BigDecimal sellingPrice;
     private BigDecimal costPrice;
     private int stockQuantity;
+    private int reorderLevel = 5;
     private String description;
     private boolean active = true;
     private String createdAt;
@@ -79,6 +80,18 @@ public class Product {
 
     public void setStockQuantity(int stockQuantity) {
         this.stockQuantity = stockQuantity;
+    }
+
+    public int getReorderLevel() {
+        return reorderLevel;
+    }
+
+    public void setReorderLevel(int reorderLevel) {
+        this.reorderLevel = reorderLevel;
+    }
+
+    public boolean isLowStock() {
+        return active && stockQuantity <= reorderLevel;
     }
 
     public String getDescription() {

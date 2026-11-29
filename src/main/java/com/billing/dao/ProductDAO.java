@@ -3,6 +3,9 @@ package com.billing.dao;
 import com.billing.database.DBConnection;
 import com.billing.model.Product;
 
+import static com.billing.util.MoneyUtils.fromPaise;
+import static com.billing.util.MoneyUtils.toPaise;
+
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -72,8 +75,8 @@ public class ProductDAO {
     public int insert(Connection connection, Product product) throws SQLException {
         String sql = """
                 INSERT INTO products (name, sku, category_id, selling_price, cost_price,
-                                      stock_quantity, description, is_active, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                      stock_quantity, reorder_level, description, is_active, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -83,10 +86,11 @@ public class ProductDAO {
             statement.setLong(4, toPaise(product.getSellingPrice()));
             setNullableAmount(statement, 5, product.getCostPrice());
             statement.setInt(6, product.getStockQuantity());
-            statement.setString(7, product.getDescription());
-            statement.setBoolean(8, product.isActive());
-            statement.setString(9, product.getCreatedAt());
-            statement.setString(10, product.getUpdatedAt());
+            statement.setInt(7, product.getReorderLevel());
+            statement.setString(8, product.getDescription());
+            statement.setBoolean(9, product.isActive());
+            statement.setString(10, product.getCreatedAt());
+            statement.setString(11, product.getUpdatedAt());
             statement.executeUpdate();
 
             try (ResultSet keys = statement.getGeneratedKeys()) {
@@ -100,7 +104,7 @@ public class ProductDAO {
         String sql = """
                 UPDATE products
                 SET name = ?, sku = ?, category_id = ?, selling_price = ?, cost_price = ?,
-                    description = ?, is_active = ?, updated_at = ?
+                    reorder_level = ?, description = ?, is_active = ?, updated_at = ?
                 WHERE id = ?
                 """;
 
@@ -111,10 +115,11 @@ public class ProductDAO {
             statement.setObject(3, product.getCategoryId());
             statement.setLong(4, toPaise(product.getSellingPrice()));
             setNullableAmount(statement, 5, product.getCostPrice());
-            statement.setString(6, product.getDescription());
-            statement.setBoolean(7, product.isActive());
-            statement.setString(8, product.getUpdatedAt());
-            statement.setInt(9, product.getId());
+            statement.setInt(6, product.getReorderLevel());
+            statement.setString(7, product.getDescription());
+            statement.setBoolean(8, product.isActive());
+            statement.setString(9, product.getUpdatedAt());
+            statement.setInt(10, product.getId());
             statement.executeUpdate();
         }
     }
@@ -162,6 +167,16 @@ public class ProductDAO {
         }
     }
 
+    public int countLowStock() throws SQLException {
+        String sql = "SELECT COUNT(*) FROM products WHERE is_active = 1 AND stock_quantity <= reorder_level";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+            return resultSet.getInt(1);
+        }
+    }
+
     private List<Product> readProducts(PreparedStatement statement) throws SQLException {
         List<Product> products = new ArrayList<>();
 
@@ -184,6 +199,7 @@ public class ProductDAO {
                 }
 
                 product.setStockQuantity(resultSet.getInt("stock_quantity"));
+                product.setReorderLevel(resultSet.getInt("reorder_level"));
                 product.setDescription(resultSet.getString("description"));
                 product.setActive(resultSet.getBoolean("is_active"));
                 product.setCreatedAt(resultSet.getString("created_at"));
@@ -202,11 +218,4 @@ public class ProductDAO {
         }
     }
 
-    private long toPaise(BigDecimal amount) {
-        return amount.movePointRight(2).longValueExact();
-    }
-
-    private BigDecimal fromPaise(long paise) {
-        return BigDecimal.valueOf(paise, 2);
-    }
 }

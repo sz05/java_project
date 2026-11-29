@@ -48,6 +48,9 @@
             <TableColumn text="Stock" prefWidth="70">
                 <cellValueFactory><PropertyValueFactory property="stockQuantity"/></cellValueFactory>
             </TableColumn>
+            <TableColumn text="Reorder Level" prefWidth="100">
+                <cellValueFactory><PropertyValueFactory property="reorderLevel"/></cellValueFactory>
+            </TableColumn>
             <TableColumn text="Status" prefWidth="80">
                 <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
             </TableColumn>

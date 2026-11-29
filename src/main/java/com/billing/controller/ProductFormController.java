@@ -35,6 +35,8 @@ public class ProductFormController {
     @FXML
     private TextField stockField;
     @FXML
+    private TextField reorderField;
+    @FXML
     private TextArea descriptionArea;
     @FXML
     private CheckBox activeCheckBox;
@@ -73,6 +75,7 @@ public class ProductFormController {
         stockLabel.setText("Current stock");
         stockField.setText(String.valueOf(product.getStockQuantity()));
         stockField.setDisable(true);
+        reorderField.setText(String.valueOf(product.getReorderLevel()));
         descriptionArea.setText(product.getDescription());
         activeCheckBox.setSelected(product.isActive());
     }
@@ -85,6 +88,7 @@ public class ProductFormController {
             formProduct.setSku(skuField.getText());
             formProduct.setSellingPrice(ValidationUtils.parseAmount(sellingPriceField.getText(), "Selling price"));
             formProduct.setCostPrice(ValidationUtils.parseAmount(costPriceField.getText(), "Cost price"));
+            formProduct.setReorderLevel(ValidationUtils.parseWholeNumber(reorderField.getText(), "Reorder level"));
             formProduct.setDescription(descriptionArea.getText());
             String categoryName = categoryBox.getEditor().getText();
 

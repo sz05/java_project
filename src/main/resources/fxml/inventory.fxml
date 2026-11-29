@@ -32,6 +32,9 @@
                     <TableColumn text="Stock" prefWidth="80">
                         <cellValueFactory><PropertyValueFactory property="stockQuantity"/></cellValueFactory>
                     </TableColumn>
+                    <TableColumn text="Reorder Level" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="reorderLevel"/></cellValueFactory>
+                    </TableColumn>
                 </columns>
             </TableView>
         </VBox>
@@ -51,6 +54,12 @@
             <TextField fx:id="quantityField"/>
             <Label text="Note (optional)"/>
             <TextField fx:id="noteField"/>
+            <Label text="Supplier bill photo (optional)"/>
+            <HBox fx:id="billBox" spacing="6" alignment="CENTER_LEFT">
+                <Button text="Attach Bill..." onAction="#onAttachBill"/>
+                <Button text="x" onAction="#onRemoveBill"/>
+            </HBox>
+            <Label fx:id="billLabel" text="No bill attached" styleClass="hint"/>
             <Button text="Submit" onAction="#onSubmit" maxWidth="Infinity" defaultButton="true"/>
         </VBox>
     </HBox>
@@ -78,6 +87,7 @@
             <TableColumn text="After" prefWidth="70">
                 <cellValueFactory><PropertyValueFactory property="stockAfter"/></cellValueFactory>
             </TableColumn>
+            <TableColumn text="Bill" fx:id="billColumn" prefWidth="70"/>
             <TableColumn text="Note" prefWidth="200">
                 <cellValueFactory><PropertyValueFactory property="note"/></cellValueFactory>
             </TableColumn>

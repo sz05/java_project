@@ -33,11 +33,14 @@
         <Label fx:id="stockLabel" text="Opening stock" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
         <TextField fx:id="stockField" promptText="0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-        <Label text="Description" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-        <TextArea fx:id="descriptionArea" prefRowCount="3" wrapText="true"
-                  GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label text="Reorder level" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="reorderField" text="5" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
-        <CheckBox fx:id="activeCheckBox" text="Active" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        <Label text="Description" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextArea fx:id="descriptionArea" prefRowCount="3" wrapText="true"
+                  GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <CheckBox fx:id="activeCheckBox" text="Active" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
     </GridPane>
     <HBox spacing="10" alignment="CENTER_RIGHT">
         <Button text="Cancel" onAction="#onCancel"/>

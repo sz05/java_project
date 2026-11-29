@@ -24,4 +24,19 @@ public class MainController {
     private void showCustomers() {
         AppNavigator.showScreen("customers.fxml");
     }
+
+    @FXML
+    private void showBilling() {
+        AppNavigator.showScreen("billing.fxml");
+    }
+
+    @FXML
+    private void showInvoices() {
+        AppNavigator.showScreen("invoices.fxml");
+    }
+
+    @FXML
+    private void showReports() {
+        AppNavigator.showScreen("reports.fxml");
+    }
 }

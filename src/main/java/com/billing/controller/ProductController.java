@@ -5,6 +5,7 @@ import com.billing.model.Category;
 import com.billing.model.Product;
 import com.billing.service.ProductService;
 import com.billing.util.Alerts;
+import com.billing.util.TableStyles;
 import com.billing.util.ValidationException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -31,6 +32,7 @@ public class ProductController {
 
     @FXML
     private void initialize() {
+        TableStyles.highlightLowStock(productTable);
         loadCategories();
         searchField.textProperty().addListener((observable, oldText, newText) -> loadProducts());
         categoryFilter.setOnAction(event -> loadProducts());

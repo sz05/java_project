@@ -14,6 +14,8 @@ public class HomeController {
     private Label productCountLabel;
     @FXML
     private Label customerCountLabel;
+    @FXML
+    private Label lowStockLabel;
 
     private final ProductService productService = new ProductService();
     private final CustomerService customerService = new CustomerService();
@@ -23,6 +25,7 @@ public class HomeController {
         try {
             productCountLabel.setText(String.valueOf(productService.countProducts()));
             customerCountLabel.setText(String.valueOf(customerService.countCustomers()));
+            lowStockLabel.setText(String.valueOf(productService.countLowStock()));
         } catch (SQLException e) {
             Alerts.error("Could not load counts: " + e.getMessage());
         }

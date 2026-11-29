@@ -10,6 +10,8 @@ public class StockTransaction {
     private int stockBefore;
     private int stockAfter;
     private String note;
+    private Integer invoiceId;
+    private String billImagePath;
     private String createdAt;
 
     public int getId() {
@@ -74,6 +76,22 @@ public class StockTransaction {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    public Integer getInvoiceId() {
+        return invoiceId;
+    }
+
+    public void setInvoiceId(Integer invoiceId) {
+        this.invoiceId = invoiceId;
+    }
+
+    public String getBillImagePath() {
+        return billImagePath;
+    }
+
+    public void setBillImagePath(String billImagePath) {
+        this.billImagePath = billImagePath;
     }
 
     public String getCreatedAt() {

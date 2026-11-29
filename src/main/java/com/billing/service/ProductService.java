@@ -35,6 +35,10 @@ public class ProductService {
         return productDAO.countActive();
     }
 
+    public int countLowStock() throws SQLException {
+        return productDAO.countLowStock();
+    }
+
     public void addProduct(Product product, String categoryName) throws ValidationException, SQLException {
         validate(product);
         product.setCategoryId(findOrCreateCategory(categoryName));
@@ -97,6 +101,9 @@ public class ProductService {
         }
         if (product.getStockQuantity() < 0) {
             throw new ValidationException("Stock cannot be negative.");
+        }
+        if (product.getReorderLevel() < 0) {
+            throw new ValidationException("Reorder level cannot be negative.");
         }
 
         product.setName(product.getName().trim());

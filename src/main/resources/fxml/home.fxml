@@ -7,7 +7,7 @@
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.billing.controller.HomeController" styleClass="screen" spacing="16">
     <Label text="Welcome" styleClass="screen-title"/>
-    <Label text="Use the menu on the left to manage products, stock and customers."/>
+    <Label text="Use the menu on the left to manage products, stock, customers, bills and reports."/>
     <HBox spacing="16">
         <VBox styleClass="card" spacing="4">
             <Label text="Active Products" styleClass="card-label"/>
@@ -16,6 +16,10 @@
         <VBox styleClass="card" spacing="4">
             <Label text="Customers" styleClass="card-label"/>
             <Label fx:id="customerCountLabel" text="0" styleClass="card-value"/>
+        </VBox>
+        <VBox styleClass="card" spacing="4">
+            <Label text="Low Stock Products" styleClass="card-label"/>
+            <Label fx:id="lowStockLabel" text="0" styleClass="card-value, low-stock-value"/>
         </VBox>
     </HBox>
 </VBox>

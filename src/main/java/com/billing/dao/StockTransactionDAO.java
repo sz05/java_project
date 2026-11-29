@@ -16,8 +16,9 @@ public class StockTransactionDAO {
     public void insert(Connection connection, StockTransaction transaction) throws SQLException {
         String sql = """
                 INSERT INTO stock_transactions (product_id, transaction_type, quantity_change,
-                                                stock_before, stock_after, note, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                                                stock_before, stock_after, note, invoice_id,
+                                                bill_image_path, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -27,7 +28,9 @@ public class StockTransactionDAO {
             statement.setInt(4, transaction.getStockBefore());
             statement.setInt(5, transaction.getStockAfter());
             statement.setString(6, transaction.getNote());
-            statement.setString(7, transaction.getCreatedAt());
+            statement.setObject(7, transaction.getInvoiceId());
+            statement.setString(8, transaction.getBillImagePath());
+            statement.setString(9, transaction.getCreatedAt());
             statement.executeUpdate();
         }
     }
@@ -54,6 +57,11 @@ public class StockTransactionDAO {
                 transaction.setStockBefore(resultSet.getInt("stock_before"));
                 transaction.setStockAfter(resultSet.getInt("stock_after"));
                 transaction.setNote(resultSet.getString("note"));
+                int invoiceId = resultSet.getInt("invoice_id");
+                if (!resultSet.wasNull()) {
+                    transaction.setInvoiceId(invoiceId);
+                }
+                transaction.setBillImagePath(resultSet.getString("bill_image_path"));
                 transaction.setCreatedAt(resultSet.getString("created_at"));
                 transactions.add(transaction);
             }

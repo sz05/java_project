@@ -74,3 +74,47 @@
   -fx-font-weight: bold;
   -fx-text-fill: #2c3e50;
 }
+
+.hint {
+  -fx-text-fill: #7f8c8d;
+}
+
+.error-text {
+  -fx-text-fill: #c0392b;
+}
+
+.low-stock {
+  -fx-background-color: #fde2e1;
+}
+
+.low-stock:selected {
+  -fx-background-color: #e57373;
+}
+
+.low-stock-value {
+  -fx-text-fill: #c0392b;
+}
+
+.totals-box {
+  -fx-min-width: 260;
+}
+
+.grand-total {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #2c3e50;
+}
+
+.primary-button {
+  -fx-background-color: #2980b9;
+  -fx-text-fill: white;
+}
+
+.primary-button:hover {
+  -fx-background-color: #3498db;
+}
+
+.danger-button {
+  -fx-background-color: #c0392b;
+  -fx-text-fill: white;
+}

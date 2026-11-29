@@ -14,6 +14,9 @@
             <Button text="Products" onAction="#showProducts" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Inventory" onAction="#showInventory" styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="Customers" onAction="#showCustomers" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Billing" onAction="#showBilling" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Invoices" onAction="#showInvoices" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Reports" onAction="#showReports" styleClass="nav-button" maxWidth="Infinity"/>
         </VBox>
     </left>
 </BorderPane>
